@@ -1,4 +1,12 @@
 services:
+  glass:
+    name: Glass
+    checker:
+      basedir: ./checkers
+      script: ./glass.checker.py
+      setup: /bin/true
+    vuln:
+      basedir: ./services/glass
   heart:
     name: Heart
     checker:
