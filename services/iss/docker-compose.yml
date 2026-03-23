@@ -1,0 +1,8 @@
+services:
+  iss:
+    build:
+      context: .
+      dockerfile: Dockerfile.compose
+    ports:
+      - "${ISS_PORT:-1013}:1013"
+    restart: unless-stopped
