@@ -1,0 +1,19 @@
+FROM mono:6.12
+
+WORKDIR /src
+
+COPY src /src
+
+RUN xbuild /p:Configuration=Release heart.sln || true \
+    && mkdir -p /app \
+    && cp -a /src/bin/Release/. /app/ \
+    && cp -a /src/static /app/static \
+    && rm -f /app/static/js/scripts.js \
+    && cp -a /src/ext/mono/ServiceStack/*.dll /app/ \
+    && cp -a /src/ext/mono/*.dll /app/
+
+WORKDIR /app
+
+EXPOSE 80
+
+CMD ["mono", "heart.exe", "heart-redis:6379"]

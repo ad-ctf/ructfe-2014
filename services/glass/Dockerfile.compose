@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY . /app
+
+EXPOSE 8000
+
+CMD ["python", "-c", "from wsgi import application; from wsgiref.simple_server import make_server; make_server('0.0.0.0', 8000, application).serve_forever()"]

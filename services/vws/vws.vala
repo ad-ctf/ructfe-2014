@@ -164,7 +164,7 @@ exit 0
           last_header_name = mi.fetch(1);
           this.req.headers.set(last_header_name, mi.fetch(2));
 
-          if (last_header_name == "X-Ructfe") {
+          if (last_header_name.down() == "x-ructfe") {
             this.res.headers.set(last_header_name, Hmac.compute_for_string(
               ChecksumType.SHA1, "RuCTFE_2014".data, mi.fetch(2))
             );

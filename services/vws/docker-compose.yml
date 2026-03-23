@@ -1,0 +1,8 @@
+services:
+  vws:
+    build:
+      context: .
+      dockerfile: Dockerfile.compose
+    ports:
+      - "${VWS_PORT:-2014}:2014"
+    restart: unless-stopped

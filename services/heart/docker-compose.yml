@@ -1,0 +1,14 @@
+services:
+  heart:
+    build:
+      context: .
+      dockerfile: Dockerfile.compose
+    depends_on:
+      - heart-redis
+    ports:
+      - "${HEART_PORT:-80}:80"
+    restart: unless-stopped
+
+  heart-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
