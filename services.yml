@@ -1,0 +1,25 @@
+services:
+  heart:
+    name: Heart
+    checker:
+      basedir: ./checkers/heart
+      script: ./heart.checker.py
+      setup: python3 -m pip install --break-system-packages requests
+    vuln:
+      basedir: ./services/heart
+  iss:
+    name: ISS
+    checker:
+      basedir: ./checkers/iss
+      script: ./iss.checker.pl
+      setup: apt-get update && apt-get install -y perl
+    vuln:
+      basedir: ./services/iss
+  vws:
+    name: VWS
+    checker:
+      basedir: ./checkers/vws
+      script: ./vws.checker.pl
+      setup: apt-get update && apt-get install -y perl
+    vuln:
+      basedir: ./services/vws
